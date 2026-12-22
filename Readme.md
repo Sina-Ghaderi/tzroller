@@ -28,17 +28,17 @@
 
 1. On installation or update, the module downloads the latest tzdata from IANA.
 2. It compiles the tzdata using `zic` (zone information compiler).
-3. The compiled data is copied via Magisk overlay to one of the following system paths, depending on your Android version:
-   - `/system/usr/share/zoneinfo` (for older Android versions)
-   - `/system/apex/com.android.tzdata/etc/tz` (for Android 10 and above)
-4. Android will then use the updated timezone definitions without requiring a full system update.
+3. The official ICU time zone resources for the same version are downloaded from [unicode-org/icu-data](https://github.com/unicode-org/icu-data) (Android 11 and above).
+4. On Android 10 and above, `post-fs-data.sh` bind mounts the new files over the tzdata APEX at boot. A copy is also overlaid on `/system/usr/share/zoneinfo`.
+5. Reboot, and Android uses the updated time zone definitions without a system update.
 
 ## Notes
 
-- This module replaces system timezone data only at runtime using Magisk overlay. It does **not** modify the actual system partition.
-- Supports both legacy and APEX-based tzdata locations.
-- Compatible with most Android ROMs and versions that follow the AOSP structure.
+- The system partition and APEX files are never modified, disabling the module restores the original data.
+- Supports flattened and packaged APEX, on arm, arm64, x86 and x64.
+- ICU data is not updated on Android 10 and below.
 - To update the data manually, simply re-install the module.
+- `build-zic.sh` rebuilds the `zic` binaries from source.
 
 ## Disclaimer
 
