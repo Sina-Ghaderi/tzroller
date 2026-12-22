@@ -1,0 +1,6 @@
+id=tzroller
+name=TimeZone Roller
+version=v1.12
+versionCode=112
+author=Sina-Ghaderi
+description=Downloads and update timezone data for android
